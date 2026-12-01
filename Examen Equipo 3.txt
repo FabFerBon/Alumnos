@@ -1,0 +1,129 @@
+Examen Equipo 3
+
+CREATE TABLE Pensionados (                                              --Crear la tabla.
+
+    
+    IdPensionado NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,       --Identificador único y autoincrementable.
+
+    Nombre VARCHAR2(100) NOT NULL,                                      --Nombre de la persona.
+    Edad NUMBER NOT NULL,                                               --Edad de la Persoona
+    Sexo VARCHAR2(20) NOT NULL,                                         --Sexo de la persona
+    Discapacidad VARCHAR2(30) NOT NULL,                                 --Tipo de ddiscapasidada
+    TipoPension VARCHAR2(30) NOT NULL                                   -- Institución o tipo de pensión.
+
+);
+
+
+CREATE OR REPLACE PROCEDURE Registrar(                                 -- Crear el procedimiento almacenado.
+    p_nombre       IN VARCHAR2,
+    p_edad         IN NUMBER,
+    p_sexo         IN VARCHAR2,
+    p_discapacidad IN VARCHAR2,
+    p_tipo_pension IN VARCHAR2
+)
+AS
+BEGIN
+
+    
+    INSERT INTO Pensionados (                                          -- Insertar los datos en la tabla Pensionados.
+        Nombre,
+        Edad,
+        Sexo,
+        Discapacidad,
+        TipoPension
+    )
+    VALUES (
+        p_nombre,
+        p_edad,
+        p_sexo,
+        p_discapacidad,
+        p_tipo_pension
+    );
+
+    COMMIT; -- Guardar los cambios.
+
+END Registrar;
+/
+
+
+-- Primeros 10 registros.
+EXEC Registrar('Tony', 46, 'mujer', 'visual', 'IMSS');
+EXEC Registrar('Carlos', 25, 'hombre', 'ninguna', 'Bienestar');
+EXEC Registrar('Maria', 32, 'mujer', 'auditiva', 'ISSSTE');
+EXEC Registrar('Jose', 58, 'hombre', 'motora', 'IMSS');
+EXEC Registrar('Ana', 19, 'mujer', 'ninguna', 'Bienestar');
+EXEC Registrar('Luis', 67, 'hombre', 'visual', 'ISSSTE');
+EXEC Registrar('Sofia', 28, 'mujer', 'ninguna', 'IMSS');
+EXEC Registrar('Pedro', 45, 'hombre', 'motora', 'Bienestar');
+EXEC Registrar('Laura', 36, 'mujer', 'ninguna', 'ISSSTE');
+EXEC Registrar('Miguel', 72, 'hombre', 'auditiva', 'IMSS');
+
+-- Registros del 11 al 20.
+EXEC Registrar('Daniela', 23, 'mujer', 'intelectual', 'Bienestar');
+EXEC Registrar('Fernando', 51, 'hombre', 'ninguna', 'ISSSTE');
+EXEC Registrar('Gabriela', 42, 'mujer', 'visual', 'IMSS');
+EXEC Registrar('Ricardo', 30, 'hombre', 'ninguna', 'Bienestar');
+EXEC Registrar('Valeria', 17, 'mujer', 'ninguna', 'ISSSTE');
+EXEC Registrar('Roberto', 64, 'hombre', 'motora', 'IMSS');
+EXEC Registrar('Andrea', 39, 'mujer', 'ninguna', 'Bienestar');
+EXEC Registrar('Jorge', 55, 'hombre', 'auditiva', 'ISSSTE');
+EXEC Registrar('Camila', 26, 'mujer', 'ninguna', 'IMSS');
+EXEC Registrar('Francisco', 48, 'hombre', 'psicosocial', 'Bienestar');
+
+-- Registros del 21 al 30.
+EXEC Registrar('Elena', 61, 'mujer', 'visual', 'ISSSTE');
+EXEC Registrar('Raul', 34, 'hombre', 'ninguna', 'IMSS');
+EXEC Registrar('Patricia', 44, 'mujer', 'motora', 'Bienestar');
+EXEC Registrar('Alejandro', 21, 'hombre', 'ninguna', 'ISSSTE');
+EXEC Registrar('Fernanda', 29, 'mujer', 'lenguaje', 'IMSS');
+EXEC Registrar('Manuel', 75, 'hombre', 'visual', 'Bienestar');
+EXEC Registrar('Diana', 53, 'mujer', 'ninguna', 'ISSSTE');
+EXEC Registrar('Eduardo', 40, 'hombre', 'auditiva', 'IMSS');
+EXEC Registrar('Natalia', 31, 'mujer', 'ninguna', 'Bienestar');
+EXEC Registrar('Oscar', 59, 'hombre', 'intelectual', 'ISSSTE');
+
+-- Registros del 31 al 40.
+EXEC Registrar('Claudia', 66, 'mujer', 'motora', 'IMSS');
+EXEC Registrar('Emilio', 27, 'hombre', 'ninguna', 'Bienestar');
+EXEC Registrar('Veronica', 49, 'mujer', 'visual', 'ISSSTE');
+EXEC Registrar('Hector', 38, 'hombre', 'ninguna', 'IMSS');
+EXEC Registrar('Isabel', 22, 'mujer', 'auditiva', 'Bienestar');
+EXEC Registrar('Arturo', 70, 'hombre', 'motora', 'ISSSTE');
+EXEC Registrar('Monica', 35, 'mujer', 'ninguna', 'IMSS');
+EXEC Registrar('Sergio', 47, 'hombre', 'psicosocial', 'Bienestar');
+EXEC Registrar('Rosa', 56, 'mujer', 'ninguna', 'ISSSTE');
+EXEC Registrar('Adrian', 33, 'hombre', 'lenguaje', 'IMSS');
+
+-- Registros del 41 al 50.
+EXEC Registrar('Teresa', 63, 'mujer', 'visual', 'Bienestar');
+EXEC Registrar('Ivan', 24, 'hombre', 'ninguna', 'ISSSTE');
+EXEC Registrar('Alejandra', 41, 'mujer', 'auditiva', 'IMSS');
+EXEC Registrar('Ramon', 52, 'hombre', 'ninguna', 'Bienestar');
+EXEC Registrar('Lucia', 18, 'mujer', 'motora', 'ISSSTE');
+EXEC Registrar('Enrique', 68, 'hombre', 'visual', 'IMSS');
+EXEC Registrar('Mariana', 37, 'mujer', 'ninguna', 'Bienestar');
+EXEC Registrar('Pablo', 43, 'hombre', 'intelectual', 'ISSSTE');
+EXEC Registrar('Carmen', 57, 'mujer', 'ninguna', 'IMSS');
+EXEC Registrar('Esteban', 29, 'hombre', 'auditiva', 'Bienestar');
+
+-- Registros del 51 al 60.
+EXEC Registrar('Silvia', 74, 'mujer', 'motora', 'ISSSTE');
+EXEC Registrar('Gabriel', 20, 'hombre', 'ninguna', 'IMSS');
+EXEC Registrar('Beatriz', 46, 'mujer', 'visual', 'Bienestar');
+EXEC Registrar('Alberto', 54, 'hombre', 'ninguna', 'ISSSTE');
+EXEC Registrar('Jimena', 16, 'mujer', 'ninguna', 'IMSS');
+EXEC Registrar('Guillermo', 69, 'hombre', 'auditiva', 'Bienestar');
+EXEC Registrar('Paola', 33, 'mujer', 'ninguna', 'ISSSTE');
+EXEC Registrar('Martin', 50, 'hombre', 'psicosocial', 'IMSS');
+EXEC Registrar('Rocio', 27, 'mujer', 'ninguna', 'Bienestar');
+EXEC Registrar('Julio', 62, 'hombre', 'motora', 'ISSSTE');
+
+SELECT * FROM Pensionados;
+
+
+SELECT * FROM Pensionados
+WHERE TipoPension = 'IMMS';
+
+SELECT *FROM Pensionados
+WHERE Discapacidad <> 'ninguna'
+---cALIFICACION 75
